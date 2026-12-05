@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetroDrive Rentals PH | Makati Car & Van Fleet Showcase</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            slateNavy: {
+              850: '#141e33',
+              900: '#0f172a',
+              950: '#090e1a',
+            },
+            amberGold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar and subtle transitions */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .tab-active {
+      color: #f59e0b;
+      border-bottom: 2px solid #f59e0b;
+    }
+    .vehicle-card-hover {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .vehicle-card-hover:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-500 selection:text-white flex flex-col min-h-screen">
+
+  <!-- Toast / Notification Banner (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Top Utility Bar -->
+  <div class="bg-slateNavy-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>24/7 NAIA Airport & Metro Manila Dispatch</span>
+        </span>
+        <span class="hidden sm:flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>LTO Registered • Autosweep & Easytrip RFID Ready</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+639175550192" class="hover:text-amber-400 transition flex items-center gap-1 font-medium">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>+63 917 555 0192</span>
+        </a>
+        <a href="https://wa.me/639175550192?text=Hello%20MetroDrive%20PH!%20I%20would%20like%20to%20inquire%20about%20a%20car%20or%20van%20rental." target="_blank" rel="noopener" class="hover:text-emerald-400 transition flex items-center gap-1 font-medium">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>Viber / WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-slateNavy-900/95 backdrop-blur-md text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <button onclick="switchSection('fleet')" class="flex items-center gap-3 text-left focus:outline-none group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slateNavy-950 shadow-md group-hover:scale-105 transition">
+            <i data-lucide="car-front" class="w-6 h-6 stroke-[2.2]"></i>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">
+              METRO<span class="text-amber-400">DRIVE</span>
+            </span>
+            <span class="text-[11px] uppercase tracking-widest text-slate-400 font-medium">Makati Car & Van Rentals</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+          <button onclick="switchSection('fleet')" data-nav="fleet" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-amber-400 bg-slate-800/70 transition">
+            Fleet
+          </button>
+          <button onclick="switchSection('compare')" data-nav="compare" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition flex items-center gap-1.5">
+            <span>Compare</span>
+            <span id="nav-compare-badge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold rounded-full bg-amber-500 text-slateNavy-950">2</span>
+          </button>
+          <button onclick="switchSection('estimator')" data-nav="estimator" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition">
+            Cost Estimator
+          </button>
+          <button onclick="switchSection('policy')" data-nav="policy" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition">
+            Policies
+          </button>
+          <button onclick="switchSection('gallery')" data-nav="gallery" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition">
+            Gallery & Reviews
+          </button>
+          <button onclick="switchSection('contact')" data-nav="contact" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition">
+            Contact
+          </button>
+        </nav>
+
+        <!-- Quick CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="switchSection('estimator')" class="hidden sm:inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slateNavy-950 font-semibold text-sm px-4 py-2.5 rounded-xl shadow-md transition">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            <span>Estimate Cost</span>
+          </button>
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-800 text-slate-200 hover:text-white hover:bg-slate-700 focus:outline-none" aria-label="Toggle menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-slateNavy-900 border-t border-slate-800 px-4 pt-2 pb-5 space-y-1">
+      <button onclick="switchSection('fleet'); toggleMobileMenu()" data-nav-mobile="fleet" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 text-amber-400 flex items-center justify-between">
+        <span>Fleet & Vehicle Showcase</span>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+      <button onclick="switchSection('compare'); toggleMobileMenu()" data-nav-mobile="compare" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 flex items-center justify-between">
+        <span>Side-by-Side Comparison</span>
+        <span id="mobile-compare-badge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-500 text-slateNavy-950">2</span>
+      </button>
+      <button onclick="switchSection('estimator'); toggleMobileMenu()" data-nav-mobile="estimator" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 flex items-center justify-between">
+        <span>Rental Cost Estimator (₱)</span>
+        <i data-lucide="calculator" class="w-4 h-4 text-slate-400"></i>
+      </button>
+      <button onclick="switchSection('policy'); toggleMobileMenu()" data-nav-mobile="policy" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 flex items-center justify-between">
+        <span>Requirements & Rental Policies</span>
+        <i data-lucide="file-text" class="w-4 h-4 text-slate-400"></i>
+      </button>
+      <button onclick="switchSection('gallery'); toggleMobileMenu()" data-nav-mobile="gallery" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 flex items-center justify-between">
+        <span>Gallery & Testimonials</span>
+        <i data-lucide="star" class="w-4 h-4 text-slate-400"></i>
+      </button>
+      <button onclick="switchSection('contact'); toggleMobileMenu()" data-nav-mobile="contact" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 flex items-center justify-between">
+        <span>Contact & Quick Inquiry</span>
+        <i data-lucide="phone-call" class="w-4 h-4 text-slate-400"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow">
+
+    <section id="section-fleet" class="app-section">
+      <!-- Hero Banner -->
+      <div class="relative bg-gradient-to-br from-slateNavy-950 via-slateNavy-900 to-slate-800 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+          <svg class="w-full h-full" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="700" cy="80" r="220" fill="#f59e0b" />
+            <circle cx="120" cy="360" r="180" fill="#10b981" />
+          </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide uppercase">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span>Makati & NAIA Hub • LTO Registered & Insured • Transparent PHP Rates</span>
+              </div>
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                Reliable Cars & Spacious Vans for Metro Manila & Beyond.
+              </h1>
+              <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                Compare economy sedans, 7-seater MPVs, 4x4 SUVs, and 15-seater VIP vans side by side. Compute transparent daily rates in Philippine Peso (₱) with or without a professional chauffeur.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="document.getElementById('fleet-catalog-anchor').scrollIntoView({behavior:'smooth'})" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slateNavy-950 font-bold text-sm shadow-lg transition flex items-center gap-2">
+                  <span>Explore Fleet</span>
+                  <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </button>
+                <button onclick="switchSection('estimator')" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm transition flex items-center gap-2">
+                  <i data-lucide="calculator" class="w-4 h-4 text-amber-400"></i>
+                  <span>Estimate Cost</span>
+                </button>
+                <button onclick="switchSection('compare')" class="px-5 py-3.5 rounded-xl bg-transparent hover:bg-white/10 text-slate-200 border border-slate-600 font-semibold text-sm transition flex items-center gap-2">
+                  <i data-lucide="columns-3" class="w-4 h-4 text-emerald-400"></i>
+                  <span>Compare Vehicles</span>
+                </button>
+              </div>
+
+              <!-- Trust Badges Strip -->
+              <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800/90 text-xs">
+                <div class="flex items-center gap-2 text-slate-300">
+                  <i data-lucide="headset" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>24/7 Roadside Assistance</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-300">
+                  <i data-lucide="badge-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>LTO Registered & Insured</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-300">
+                  <i data-lucide="banknote" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Transparent PHP Rates</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Driver Mode Summary Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 space-y-4 shadow-2xl">
+                <h2 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400"></i>
+                  <span>Flexible Self-Drive or Chauffeur Options</span>
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                  <div class="p-3.5 rounded-xl bg-slateNavy-900/85 border border-slate-700/80">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-semibold text-amber-400 text-sm flex items-center gap-1.5">
+                        <i data-lucide="key-round" class="w-4 h-4"></i> Self-Drive Rental
+                      </span>
+                      <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold">From ₱1,800/day</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">Drive at your own pace across Luzon. Valid PH Driver's License / IDP & refundable deposit required.</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-slateNavy-900/85 border border-slate-700/80">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-semibold text-emerald-400 text-sm flex items-center gap-1.5">
+                        <i data-lucide="user-check" class="w-4 h-4"></i> With Professional Chauffeur
+                      </span>
+                      <span class="text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-semibold">+₱1,200/day</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">Uniformed, NBI-cleared driver (10 hrs/day). Zero security deposit—ideal for NAIA transfers & Tagaytay/Baguio trips.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fleet Catalog Section -->
+      <div id="fleet-catalog-anchor" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Filter & Rate Toggle Controls -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-slate-200">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateNavy-900">Explore Our Fleet</h2>
+            <p class="text-sm text-slate-500 mt-1">Inspect full specs, add up to 3 vehicles to compare side by side, or compute your trip quote in PHP.</p>
+          </div>
+
+          <!-- Rate Display Mode Switch -->
+          <div class="flex items-center gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm self-start md:self-auto">
+            <span class="text-xs font-semibold text-slate-500 pl-2">Show Rates:</span>
+            <button id="rate-mode-self" onclick="setCatalogRateMode('self')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slateNavy-900 text-white transition">
+              Self-Drive
+            </button>
+            <button id="rate-mode-driver" onclick="setCatalogRateMode('driver')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+              With Driver
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 my-6" id="category-filters">
+          <button onclick="filterFleet('All')" data-cat="All" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-slateNavy-900 text-white shadow-sm transition">
+            All Vehicles (6)
+          </button>
+          <button onclick="filterFleet('Economy Sedan')" data-cat="Economy Sedan" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition">
+            Economy Sedan
+          </button>
+          <button onclick="filterFleet('7-Seater MPV')" data-cat="7-Seater MPV" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition">
+            7-Seater MPV
+          </button>
+          <button onclick="filterFleet('4x4 SUV')" data-cat="4x4 SUV" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition">
+            4x4 SUV
+          </button>
+          <button onclick="filterFleet('Commuter Van')" data-cat="Commuter Van" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition">
+            Commuter Van
+          </button>
+          <button onclick="filterFleet('VIP Luxury Van')" data-cat="VIP Luxury Van" class="cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition">
+            VIP Luxury Van
+          </button>
+        </div>
+
+        <!-- Fleet Cards Grid -->
+        <div id="fleet-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated by JavaScript -->
+        </div>
+
+        <!-- Floating Comparison Tray (visible when >= 1 vehicle selected) -->
+        <div id="compare-floating-bar" class="mt-10 bg-slateNavy-900 text-white rounded-2xl p-4 sm:p-5 shadow-xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+              <i data-lucide="columns-3" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-sm sm:text-base">Side-by-Side Comparison Tray (<span id="tray-count">2</span>/3 Selected)</h3>
+              <p id="tray-names" class="text-xs text-slate-300">Toyota Vios 1.3 XLE AT, Toyota Fortuner 2.8 4x4 LTD</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+            <button onclick="clearComparison()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">
+              Clear
+            </button>
+            <button onclick="switchSection('compare')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slateNavy-950 font-bold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+              <span>Compare Side-by-Side</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="section-compare" class="app-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Interactive Comparison Matrix</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateNavy-900 mt-1">Compare Up to 3 Vehicles Side by Side</h2>
+          <p class="text-sm text-slate-600 mt-1">Pick any vehicles from the dropdown slots below to evaluate seating, luggage, rates, and specs.</p>
+        </div>
+        <button onclick="switchSection('fleet')" class="self-start md:self-auto px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Back to Fleet</span>
+        </button>
+      </div>
+
+      <!-- Slot Selectors -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <label for="compare-slot-0" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Vehicle Slot 1</label>
+          <select id="compare-slot-0" onchange="updateCompareSlot(0, this.value)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slateNavy-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </select>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <label for="compare-slot-1" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Vehicle Slot 2</label>
+          <select id="compare-slot-1" onchange="updateCompareSlot(1, this.value)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slateNavy-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </select>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <label for="compare-slot-2" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Vehicle Slot 3 (Optional)</label>
+          <select id="compare-slot-2" onchange="updateCompareSlot(2, this.value)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slateNavy-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </select>
+        </div>
+      </div>
+
+      <!-- Comparison Table Container -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <tbody id="compare-table-body" class="divide-y divide-slate-200 text-sm">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+ 
+    <section id="section-estimator" class="app-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Transparent Philippine Peso Calculator</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateNavy-900 mt-1">Rental Cost Estimator (₱)</h2>
+        <p class="text-sm text-slate-600 mt-1">Select your vehicle, duration, driver option, pickup location, and add-ons for an instant itemized estimate.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Configuration Panel -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+          <!-- Step 1: Vehicle Selection -->
+          <div>
+            <label for="est-vehicle" class="block text-sm font-bold text-slateNavy-900 mb-2">1. Choose Your Vehicle</label>
+            <select id="est-vehicle" onchange="recalculateEstimate()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slateNavy-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <!-- Populated by JS -->
+            </select>
+            <div id="est-vehicle-preview" class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs text-slate-600">
+              <!-- Quick specs badge -->
+            </div>
+          </div>
+
+          <!-- Step 2: Rental Duration -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="est-days" class="text-sm font-bold text-slateNavy-900">2. Rental Duration (Days)</label>
+              <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-sm"><span id="est-days-label">3</span> Days</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <input type="range" id="est-days-range" min="1" max="30" value="3" oninput="syncDaysInput(this.value)" class="w-full accent-amber-500 cursor-pointer h-2 bg-slate-200 rounded-lg" />
+              <input type="number" id="est-days" min="1" max="60" value="3" oninput="syncDaysInput(this.value)" class="w-20 rounded-xl border border-slate-300 px-3 py-2 text-center font-bold text-sm text-slateNavy-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+            <p id="est-discount-note" class="text-xs text-emerald-600 font-medium mt-1.5 flex items-center gap-1">
+              <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+              <span>Tip: Rent 7+ days to unlock a 10% weekly discount, or 14+ days for 15% off!</span>
+            </p>
+          </div>
+
+          <!-- Step 3: Drive Option -->
+          <div>
+            <span class="block text-sm font-bold text-slateNavy-900 mb-2">3. Drive Option</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label id="driver-card-self" class="cursor-pointer rounded-xl border-2 border-amber-500 bg-amber-50/50 p-4 transition flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-bold text-sm text-slateNavy-900 flex items-center gap-1.5">
+                    <i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i> Self-Drive
+                  </span>
+                  <input type="radio" name="driverOption" value="self" checked onchange="recalculateEstimate()" class="accent-amber-500 w-4 h-4" />
+                </div>
+                <p class="text-xs text-slate-600">Drive yourself. Requires valid PH Driver's License / IDP & refundable deposit.</p>
+              </label>
+
+              <label id="driver-card-chauffeur" class="cursor-pointer rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 p-4 transition flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-bold text-sm text-slateNavy-900 flex items-center gap-1.5">
+                    <i data-lucide="user-check" class="w-4 h-4 text-emerald-600"></i> With Professional Chauffeur
+                  </span>
+                  <input type="radio" name="driverOption" value="driver" onchange="recalculateEstimate()" class="accent-amber-500 w-4 h-4" />
+                </div>
+                <p class="text-xs text-slate-600">+₱1,200/day (10 hrs/day duty). No license or security deposit required.</p>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 4: Pickup Location -->
+          <div>
+            <label for="est-pickup" class="block text-sm font-bold text-slateNavy-900 mb-2">4. Pickup & Destination Area</label>
+            <select id="est-pickup" onchange="recalculateEstimate()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slateNavy-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="metro">Metro Manila / Makati Garage Pickup (Free)</option>
+              <option value="naia">NAIA Airport Terminals 1–4 Meet & Greet (+₱500 delivery fee)</option>
+              <option value="provincial">Out-of-Town / Provincial Trip — Tagaytay, Batangas, Baguio (+₱1,000 provincial surcharge)</option>
+            </select>
+          </div>
+
+          <!-- Step 5: Optional Add-ons -->
+          <div>
+            <span class="block text-sm font-bold text-slateNavy-900 mb-2">5. Optional Add-Ons & Coverage</span>
+            <div class="space-y-2.5">
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="addon-waiver" onchange="recalculateEstimate()" class="w-4 h-4 rounded accent-amber-500" />
+                  <div>
+                    <span class="text-sm font-semibold text-slateNavy-900 block">Comprehensive Zero-Participation Waiver</span>
+                    <span class="text-xs text-slate-500">Full peace of mind with ₱0 out-of-pocket accident participation</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">+₱450/day</span>
+              </label>
+
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="addon-extradriver" onchange="recalculateEstimate()" class="w-4 h-4 rounded accent-amber-500" />
+                  <div>
+                    <span class="text-sm font-semibold text-slateNavy-900 block">Additional Authorized Driver</span>
+                    <span class="text-xs text-slate-500">Register a second licensed driver for long road trips</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">+₱300/day</span>
+              </label>
+
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="addon-childseat" onchange="recalculateEstimate()" class="w-4 h-4 rounded accent-amber-500" />
+                  <div>
+                    <span class="text-sm font-semibold text-slateNavy-900 block">ISOFIX Child Car Seat</span>
+                    <span class="text-xs text-slate-500">Sanitized infant, toddler, or booster safety seat</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">+₱250/day</span>
+              </label>
+
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="addon-wifi" onchange="recalculateEstimate()" class="w-4 h-4 rounded accent-amber-500" />
+                  <div>
+                    <span class="text-sm font-semibold text-slateNavy-900 block">Unlimited 5G Pocket WiFi</span>
+                    <span class="text-xs text-slate-500">High-speed LTE/5G connectivity for up to 10 devices</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">+₱200/day</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Live Quote Summary Card -->
+        <div class="lg:col-span-5 bg-slateNavy-900 text-white rounded-2xl shadow-xl p-6 sm:p-8 border border-slate-800 sticky top-24">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-amber-400 font-bold">Estimated PHP Quote</span>
+              <h3 id="quote-vehicle-name" class="font-display text-xl font-bold mt-0.5">Toyota Vios 1.3 XLE AT</h3>
+            </div>
+            <span id="quote-mode-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              Self-Drive
+            </span>
+          </div>
+
+          <!-- Itemized Lines -->
+          <div class="py-5 space-y-3 text-sm border-b border-slate-800">
+            <div class="flex justify-between text-slate-300">
+              <span id="quote-base-label">Base Vehicle Rate (₱1,800 × 3 days)</span>
+              <span id="quote-base-amount" class="font-semibold text-white">₱5,400.00</span>
+            </div>
+            <div id="quote-discount-row" class="hidden justify-between text-emerald-400">
+              <span id="quote-discount-label">Multi-Day Discount (10%)</span>
+              <span id="quote-discount-amount" class="font-semibold">-₱0.00</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span id="quote-driver-label">Chauffeur Fee</span>
+              <span id="quote-driver-amount" class="font-semibold text-white">₱0.00</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span id="quote-pickup-label">Pickup / Area Fee</span>
+              <span id="quote-pickup-amount" class="font-semibold text-white">₱0.00</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Optional Add-Ons</span>
+              <span id="quote-addons-amount" class="font-semibold text-white">₱0.00</span>
+            </div>
+          </div>
+
+          <!-- Total -->
+          <div class="py-5">
+            <div class="flex items-baseline justify-between">
+              <span class="text-slate-300 font-medium">Estimated Total</span>
+              <span id="quote-total-amount" class="font-display text-3xl sm:text-4xl font-extrabold text-amber-400">₱5,400.00</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Includes comprehensive insurance & 24/7 roadside assistance. Fuel & RFID toll loads billed per usage.</p>
+          </div>
+
+          <!-- Security Deposit Info Box -->
+          <div id="quote-deposit-box" class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-slate-300 mb-6 flex items-start gap-2.5">
+            <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+            <div id="quote-deposit-text">
+              <strong>Refundable Security Deposit: ₱3,000.00</strong> collected upon vehicle release and refunded immediately upon return inspection.
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-2.5">
+            <button onclick="sendQuoteToContact()" class="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slateNavy-950 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Send Quote to Booking Form</span>
+            </button>
+            <button onclick="copyQuoteSummary()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Estimate Summary</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="section-policy" class="app-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Clear & Transparent Guidelines</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateNavy-900 mt-1">Requirements & Rental Policies</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">Everything you need to prepare for Self-Drive or Chauffeur-Driven rentals across Metro Manila and Luzon.</p>
+      </div>
+
+      <!-- Self-Drive vs Chauffeur Side-by-Side Comparison Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <!-- Self-Drive Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+            <i data-lucide="key-round" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-slateNavy-900">Self-Drive Requirements</h3>
+          <p class="text-xs text-slate-500 mt-1 mb-5">Available for Economy Sedans, 7-Seater MPVs, 4x4 SUVs & Commuter Vans</p>
+          <ul class="space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+              <span><strong>Valid Driver's License:</strong> Original Philippine Driver's License (Non-Pro or Pro) or valid International Driving Permit (IDP) for foreign nationals.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+              <span><strong>2 Valid Government IDs:</strong> Passport, UMID, PhilSys National ID, PRC ID, or Postal ID matching the renter's name.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+              <span><strong>Proof of Billing:</strong> Latest utility bill (Meralco/Maynilad/Internet) or hotel booking confirmation for visiting tourists.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+              <span><strong>Refundable Security Deposit:</strong> ₱3,000 – ₱10,000 (via GCash, bank transfer, or cash) returned immediately upon vehicle return inspection.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Chauffeur-Driven Card -->
+        <div class="bg-slateNavy-900 text-white rounded-2xl border border-slate-800 shadow-md p-6 sm:p-8">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
+            <i data-lucide="user-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white">With-Driver Terms (Chauffeur Service)</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-5">Stress-free travel across Metro Manila, Tagaytay, Batangas, La Union & Baguio</p>
+          <ul class="space-y-3 text-sm text-slate-200">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+              <span><strong>No License or Security Deposit Needed:</strong> Zero cash bond required when accompanied by a MetroDrive chauffeur.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+              <span><strong>10-Hour Daily Chauffeur Duty:</strong> Standard daily rate covers 10 consecutive hours of service; excess hours billed at <strong>₱200/hour</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+              <span><strong>Provincial Meals & Lodging:</strong> For out-of-town & overnight trips, renter provides chauffeur meals/lodging or a flat <strong>₱600/day</strong> driver allowance.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+              <span><strong>Vetted & Courteous Drivers:</strong> NBI-cleared, English/Tagalog-speaking drivers experienced in NAIA terminal pickups and provincial highways.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Policy Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2.5 text-slateNavy-900 font-display font-bold text-base mb-2">
+            <i data-lucide="fuel" class="w-5 h-5 text-amber-500"></i>
+            <span>Fuel Policy (Full-to-Full)</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            All units are released with a <strong>full tank of fuel</strong> and must be returned full. Unlimited mileage applies for all rentals of 2 days or more anywhere in Luzon.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2.5 text-slateNavy-900 font-display font-bold text-base mb-2">
+            <i data-lucide="credit-card" class="w-5 h-5 text-emerald-600"></i>
+            <span>Autosweep & Easytrip RFID</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Every vehicle is pre-installed with active <strong>Autosweep (SLEX/Skyway/TPLEX)</strong> and <strong>Easytrip (NLEX/SCTEX/CALAX)</strong> RFID stickers. Toll usage is settled at return.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2.5 text-slateNavy-900 font-display font-bold text-base mb-2">
+            <i data-lucide="calendar-check" class="w-5 h-5 text-sky-600"></i>
+            <span>Cancellation & Rescheduling</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Free date rescheduling or cancellation up to <strong>48 hours</strong> prior to pickup. Flight delays at NAIA are accommodated automatically at no extra charge.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  
+    <section id="section-gallery" class="app-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Fleet In Action & Verified Reviews</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateNavy-900 mt-1">Gallery & Customer Testimonials</h2>
+        <p class="text-sm text-slate-600 mt-1">Trusted by families, balikbayans, and corporate teams across Metro Manila and Luzon.</p>
+      </div>
+
+      <!-- Visual Fleet Gallery Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+        <div class="group rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm">
+          <div class="h-52 bg-gradient-to-br from-slate-800 to-slateNavy-950 relative overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" alt="Makati Corporate Sedan Fleet" onerror="this.src='https://placehold.co/800x500/0f172a/fbbf24?text=Makati+Sedan+Fleet'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-slateNavy-950/80 backdrop-blur text-white text-xs font-semibold">Makati & BGC Corporate Sedans</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-bold text-slateNavy-900 text-sm">Coding-Exempt & Hybrid Options Available</h3>
+            <p class="text-xs text-slate-500 mt-1">Freshly sanitized interiors, Apple CarPlay / Android Auto, and active Skyway RFID.</p>
+          </div>
+        </div>
+
+        <div class="group rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm">
+          <div class="h-52 bg-gradient-to-br from-slate-800 to-slateNavy-950 relative overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80" alt="4x4 SUV Tagaytay and Baguio Road Trip" onerror="this.src='https://placehold.co/800x500/0f172a/fbbf24?text=4x4+SUV+Luzon+Trips'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-slateNavy-950/80 backdrop-blur text-white text-xs font-semibold">4x4 SUVs for Tagaytay & Baguio</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-bold text-slateNavy-900 text-sm">High Clearance & Strong Turbo-Diesel Torque</h3>
+            <p class="text-xs text-slate-500 mt-1">Effortless climbing on Kennon Road, Marcos Highway, and Tagaytay ridges with 7 passengers.</p>
+          </div>
+        </div>
+
+        <div class="group rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm">
+          <div class="h-52 bg-gradient-to-br from-slate-800 to-slateNavy-950 relative overflow-hidden flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80" alt="VIP Super Grandia NAIA Airport Transfer" onerror="this.src='https://placehold.co/800x500/0f172a/fbbf24?text=NAIA+VIP+Van+Transfers'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-slateNavy-950/80 backdrop-blur text-white text-xs font-semibold">15-Seater & VIP Grandia Vans</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-bold text-slateNavy-900 text-sm">NAIA Terminal 1–4 Balikbayan & Group Shuttles</h3>
+            <p class="text-xs text-slate-500 mt-1">Spacious luggage capacity for balikbayan boxes and dual rear aircon for tropical comfort.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials Grid -->
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-xl font-bold text-slateNavy-900">Verified Customer Reviews</h3>
+        <div class="flex items-center gap-1.5 text-sm font-bold text-slateNavy-900">
+          <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+          <span>4.9 / 5.0</span>
+          <span class="text-slate-400 font-normal">(480+ Completed Trips)</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed italic">
+              "Booked the Toyota Hiace Super Grandia VIP with chauffeur for our family's 3-day Baguio outing. Kuya Marlon was super punctual, courteous, and safe on mountain curves. Zero deposit hassle and transparent peso rates!"
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-sm text-slateNavy-900">Clarissa & Paolo Santos</p>
+              <p class="text-xs text-slate-500">Baguio Family Outing • With Driver</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">Verified</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed italic">
+              "Rented a Fortuner 4x4 self-drive for a long weekend in Tagaytay and Nasugbu. Unit was handed over right at NAIA Terminal 3 with full tank and loaded RFID. Security deposit was refunded via GCash 10 minutes after return."
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-sm text-slateNavy-900">Miguel Angelo Cruz</p>
+              <p class="text-xs text-slate-500">Tagaytay Weekend Trip • Self-Drive</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">Verified</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed italic">
+              "Used the side-by-side comparison table to pick between the Xpander MPV and Hiace Commuter for our balikbayan airport transfer from NAIA T1 to Makati. Fits 8 suitcases effortlessly and messaging on Viber was instant."
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-sm text-slateNavy-900">Bea Villareal-Gomez</p>
+              <p class="text-xs text-slate-500">NAIA Airport Transfer • Commuter Van</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">Verified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="section-contact" class="app-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">24/7 Makati & NAIA Reservations</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateNavy-900 mt-1">Contact MetroDrive Rentals</h2>
+        <p class="text-sm text-slate-600 mt-1">Tap any call or chat link below for instant response, or submit your trip details for fast confirmation.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Direct Phone & Messaging Channels -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-slateNavy-900 text-white rounded-2xl p-6 border border-slate-800 shadow-lg space-y-3.5">
+            <h3 class="font-display font-bold text-lg">Direct Call & Messaging Links</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Reach our Makati dispatch coordinators anytime via call, Viber, WhatsApp, Messenger, or SMS:</p>
+
+            <a href="tel:+639175550192" class="flex items-center justify-between p-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slateNavy-950 font-bold transition shadow">
+              <div class="flex items-center gap-3">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                <div>
+                  <span class="block text-sm">Click to Call Hotline</span>
+                  <span class="block text-xs font-semibold opacity-80">+63 917 555 0192 (Globe / Viber)</span>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+
+            <a href="viber://chat?number=%2B639175550192" class="flex items-center justify-between p-3.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold transition shadow">
+              <div class="flex items-center gap-3">
+                <i data-lucide="phone-forwarded" class="w-5 h-5"></i>
+                <div>
+                  <span class="block text-sm">Chat via Viber</span>
+                  <span class="block text-xs font-normal text-violet-100">+63 917 555 0192 • Fast Reply</span>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+
+            <a id="whatsapp-direct-link" href="https://wa.me/639175550192?text=Hello%20MetroDrive%20PH!%20I%20would%20like%20to%20book%20a%20vehicle." target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition shadow">
+              <div class="flex items-center gap-3">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <div>
+                  <span class="block text-sm">Message on WhatsApp</span>
+                  <span class="block text-xs font-normal text-emerald-100">Typical reply in under 5 mins</span>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+
+            <a href="https://m.me/metrodriverentalsph" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold transition shadow">
+              <div class="flex items-center gap-3">
+                <i data-lucide="message-square" class="w-5 h-5"></i>
+                <div>
+                  <span class="block text-sm">Facebook Messenger</span>
+                  <span class="block text-xs font-normal text-sky-100">@metrodriverentalsph</span>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+
+            <a id="sms-direct-link" href="sms:+639175550192?body=Hi%20MetroDrive%20PH,%20I'd%20like%20to%20inquire%20about%20a%20car/van%20rental." class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition border border-slate-700">
+              <div class="flex items-center gap-3">
+                <i data-lucide="smartphone" class="w-5 h-5 text-amber-400"></i>
+                <div>
+                  <span class="block text-sm">Send SMS / Text Message</span>
+                  <span class="block text-xs font-normal text-slate-400">+63 917 555 0192</span>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400"></i>
+            </a>
+          </div>
+
+          <!-- Makati Office Address & Hours -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+            <h4 class="font-display font-bold text-slateNavy-900 text-sm flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-500"></i>
+              <span>Makati Garage & Airport Dispatch Hubs</span>
+            </h4>
+            <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+              <p><strong>Makati Main Garage:</strong> 7248 Chino Roces Ave., Brgy. Pio del Pilar, Makati City, Metro Manila (Open Daily 6:00 AM – 11:00 PM)</p>
+              <p><strong>NAIA Airport Desk:</strong> Terminals 1, 2, 3 & 4 Arrivals Bay (24/7 Flight-Tracked Meet & Greet)</p>
+              <p><strong>Accepted Payments:</strong> GCash, Maya, BDO / BPI Bank Transfer, Cash, & Major Credit Cards</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reservation / Inquiry Form -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <h3 class="font-display font-bold text-xl text-slateNavy-900 mb-1">Quick Booking & Inquiry Form</h3>
+          <p class="text-xs text-slate-500 mb-6">Complete the form below and our Makati reservations desk will confirm unit availability within 15 minutes.</p>
+
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-name" class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+                <input type="text" id="contact-name" required placeholder="e.g. Juan Dela Cruz" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="contact-phone" class="block text-xs font-bold text-slate-700 mb-1">Mobile / Viber / WhatsApp Number *</label>
+                <input type="tel" id="contact-phone" required placeholder="e.g. 0917 123 4567" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-email" class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                <input type="email" id="contact-email" placeholder="juan@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="contact-pickup-date" class="block text-xs font-bold text-slate-700 mb-1">Preferred Pickup Date *</label>
+                <input type="date" id="contact-pickup-date" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-vehicle" class="block text-xs font-bold text-slate-700 mb-1">Selected Vehicle</label>
+                <select id="contact-vehicle" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+              <div>
+                <label for="contact-driver-mode" class="block text-xs font-bold text-slate-700 mb-1">Service Type</label>
+                <select id="contact-driver-mode" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="Self-Drive">Self-Drive</option>
+                  <option value="With Professional Chauffeur">With Professional Chauffeur</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-message" class="block text-xs font-bold text-slate-700 mb-1">Trip Itinerary & Estimated Quote Summary</label>
+              <textarea id="contact-message" rows="5" placeholder="Indicate pickup point (e.g. Makati / NAIA T3), destination (e.g. Metro Manila, Tagaytay, Baguio), or special requests..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slateNavy-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4 text-amber-400"></i>
+              <span>Submit Reservation Inquiry</span>
+            </button>
+          </form>
+
+          <!-- Confirmation Card shown after submit -->
+          <div id="contact-success-box" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
+            <div class="flex items-center gap-2 font-display font-bold text-base text-emerald-800">
+              <i data-lucide="party-popper" class="w-5 h-5 text-emerald-600"></i>
+              <span>Booking Inquiry Sent! Reference #<span id="booking-ref-code">MTR-8492</span></span>
+            </div>
+            <p class="text-xs text-emerald-700 leading-relaxed">
+              Salamat! Our Makati reservations team has received your inquiry and will message you via Viber/WhatsApp/SMS shortly to confirm availability and payment details.
+            </p>
+            <button onclick="resetContactForm()" class="text-xs font-bold text-emerald-800 underline pt-1">Send another inquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="vehicle-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slateNavy-950/75 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 my-8 animate-fadeIn">
+      <!-- Modal Header -->
+      <div class="bg-slateNavy-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span id="modal-category" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Category</span>
+          <h3 id="modal-title" class="font-display text-xl font-bold">Vehicle Name</h3>
+        </div>
+        <button onclick="closeVehicleModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-8 space-y-6 max-h-[80vh] overflow-y-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <!-- Vehicle Visual Card -->
+          <div id="modal-visual" class="rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 p-6 flex flex-col items-center justify-center border border-slate-200 min-h-[200px]">
+            <!-- SVG injected by JS -->
+          </div>
+
+          <!-- Pricing & Quick Highlights -->
+          <div class="space-y-4">
+            <p id="modal-tagline" class="text-sm text-slate-600 leading-relaxed"></p>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-xs text-slate-500 block">Self-Drive Rate</span>
+                <span id="modal-self-rate" class="font-display text-2xl font-extrabold text-slateNavy-900">₱1,800</span>
+                <span class="text-xs text-slate-500">/ day</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <span class="text-xs text-emerald-700 block">With Chauffeur</span>
+                <span id="modal-driver-rate" class="font-display text-2xl font-extrabold text-emerald-800">₱3,000</span>
+                <span class="text-xs text-emerald-700">/ day</span>
+              </div>
+            </div>
+            <div id="modal-self-drive-note" class="text-xs text-slate-500 bg-amber-50 border border-amber-200/80 rounded-xl p-2.5">
+              <!-- Self-drive eligibility note -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Specs Grid -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-slate-400 mb-3">Technical Specifications & Capacity</h4>
+          <div id="modal-specs-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Included Features -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-slate-400 mb-2.5">Comfort & Safety Features</h4>
+          <div id="modal-features" class="flex flex-wrap gap-2">
+            <!-- Pills populated by JS -->
+          </div>
+        </div>
+
+        <!-- Modal Footer Actions -->
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-end gap-3">
+          <button id="modal-compare-btn" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5">
+            <i data-lucide="columns-3" class="w-4 h-4"></i>
+            <span>Add to Compare</span>
+          </button>
+          <button id="modal-estimate-btn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slateNavy-950 font-bold text-sm shadow transition flex items-center gap-1.5">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            <span>Estimate Cost for This Vehicle</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slateNavy-950 text-slate-400 border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800 text-sm">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-slateNavy-950">
+              <i data-lucide="car-front" class="w-5 h-5"></i>
+            </div>
+            <span class="font-display font-extrabold text-lg text-white">METRO<span class="text-amber-400">DRIVE</span></span>
+          </div>
+          <p class="text-xs leading-relaxed">
+            Makati-based car and van rental fleet offering LTO-registered sedans, 7-seater MPVs, 4x4 SUVs, and 15-seater VIP vans across Luzon.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3">Quick Navigation</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="switchSection('fleet')" class="hover:text-amber-400 transition">Fleet & Vehicle Showcase</button></li>
+            <li><button onclick="switchSection('compare')" class="hover:text-amber-400 transition">Compare Vehicles (Up to 3)</button></li>
+            <li><button onclick="switchSection('estimator')" class="hover:text-amber-400 transition">Rental Cost Estimator (₱)</button></li>
+            <li><button onclick="switchSection('policy')" class="hover:text-amber-400 transition">Requirements & Rental Policies</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3">Fleet Categories</h4>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="switchSection('fleet'); filterFleet('Economy Sedan')" class="hover:text-amber-400 transition">Economy & Executive Sedans</button></li>
+            <li><button onclick="switchSection('fleet'); filterFleet('7-Seater MPV')" class="hover:text-amber-400 transition">7-Seater Family MPVs</button></li>
+            <li><button onclick="switchSection('fleet'); filterFleet('4x4 SUV')" class="hover:text-amber-400 transition">4x4 Adventure SUVs</button></li>
+            <li><button onclick="switchSection('fleet'); filterFleet('VIP Luxury Van')" class="hover:text-amber-400 transition">Commuter & VIP Luxury Vans</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3">24/7 Makati & NAIA Desk</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="tel:+639175550192" class="hover:text-amber-400 transition flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-amber-400"></i> +63 917 555 0192</a></li>
+            <li><a href="https://wa.me/639175550192" target="_blank" rel="noopener" class="hover:text-emerald-400 transition flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i> Viber / WhatsApp Chat</a></li>
+            <li><a href="mailto:bookings@metrodriverentals.ph" class="hover:text-amber-400 transition flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-amber-400"></i> bookings@metrodriverentals.ph</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs gap-2">
+        <p>© 2026 MetroDrive Rentals Philippines. All rights reserved.</p>
+        <p>Makati City, Metro Manila • LTO Registered • Transparent PHP Rates</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Helper: Format numbers into Philippine Peso (₱)
+    function formatPHP(amount, includeDecimals = false) {
+      return '₱' + Number(amount).toLocaleString('en-PH', {
+        minimumFractionDigits: includeDecimals ? 2 : 0,
+        maximumFractionDigits: includeDecimals ? 2 : 0
+      });
+    }
+
+
+    const FLEET_DATA = [
+      {
+        id: 'economy-sedan',
+        name: 'Toyota Vios 1.3 XLE AT',
+        category: 'Economy Sedan',
+        badge: 'Best Value',
+        tagline: 'Fuel-efficient, easy-to-park subcompact sedan ideal for Metro Manila errands, BGC/Makati meetings, and weekend Tagaytay drives.',
+        passengers: 5,
+        luggage: '2 Large + 1 Carry-on',
+        transmission: 'Automatic (CVT)',
+        fuel: 'Gasoline (18 km/L)',
+        engine: '1.3L Dual VVT-i',
+        ac: 'Digital Auto Climate',
+        selfDriveRate: 1800,
+        driverFee: 1200,
+        deposit: 3000,
+        selfDriveAllowed: true,
+        colorHex: '#3b82f6',
+        features: ['Apple CarPlay & Android Auto', 'Autosweep & Easytrip RFID', 'Reverse Camera', 'Dual Airbags & ABS', '24/7 Roadside Assist']
+      },
+      {
+        id: 'exec-sedan',
+        name: 'Honda Civic RS Turbo / Hybrid',
+        category: 'Economy Sedan',
+        badge: 'Executive Choice',
+        tagline: 'Sleek executive sedan offering refined highway stability, Honda Sensing safety suite, and plush cabin comfort.',
+        passengers: 5,
+        luggage: '3 Large Suitcases',
+        transmission: 'Automatic (CVT)',
+        fuel: 'Gasoline / Hybrid (20 km/L)',
+        engine: '1.5L VTEC Turbo',
+        ac: 'Dual-Zone Climate Control',
+        selfDriveRate: 3000,
+        driverFee: 1200,
+        deposit: 5000,
+        selfDriveAllowed: true,
+        colorHex: '#1e293b',
+        features: ['Leather Sport Seats', 'Honda Sensing Safety', 'Wireless Apple CarPlay', 'Autosweep & Easytrip RFID', 'Rear AC Vents']
+      },
+      {
+        id: 'family-mpv',
+        name: 'Mitsubishi Xpander / Toyota Avanza',
+        category: '7-Seater MPV',
+        badge: 'Family Favorite',
+        tagline: 'Practical 7-seater MPV with high ground clearance for flooded streets, folding rear seats, and cool rear ceiling aircon.',
+        passengers: 7,
+        luggage: '3 Large Suitcases (5-pax mode)',
+        transmission: 'Automatic (4AT / CVT)',
+        fuel: 'Gasoline (15 km/L)',
+        engine: '1.5L MIVEC / Dual VVT-i',
+        ac: 'Dual-Zone Rear Roof Vents',
+        selfDriveRate: 2600,
+        driverFee: 1200,
+        deposit: 4000,
+        selfDriveAllowed: true,
+        colorHex: '#0d9488',
+        features: ['7-Seater Flexible Cabin', 'Rear Ceiling Aircon Vents', 'Touchscreen Infotainment', 'Autosweep & Easytrip RFID', 'Reverse Parking Sensors']
+      },
+      {
+        id: 'suv-4x4',
+        name: 'Toyota Fortuner 2.8 4x4 LTD',
+        category: '4x4 SUV',
+        badge: 'Most Popular',
+        tagline: 'Commanding 7-seater 4x4 turbo-diesel SUV built for Baguio mountain climbs, Batangas beaches, and executive provincial trips.',
+        passengers: 7,
+        luggage: '4 Large + 2 Duffels',
+        transmission: 'Automatic (6-Speed)',
+        fuel: 'Turbo Diesel (13 km/L)',
+        engine: '2.8L 1GD-FTV 4x4 Diesel',
+        ac: 'Dual-Zone Automatic AC',
+        selfDriveRate: 3800,
+        driverFee: 1200,
+        deposit: 7000,
+        selfDriveAllowed: true,
+        colorHex: '#d97706',
+        features: ['4WD Terrain Capability', 'Power Tailgate & Leather', '360° Panoramic Camera', 'Autosweep & Easytrip RFID', 'JBL Sound System']
+      },
+      {
+        id: 'commuter-van',
+        name: 'Toyota Hiace Commuter Deluxe (15-Seater)',
+        category: 'Commuter Van',
+        badge: 'Group & NAIA Transfer',
+        tagline: 'Spacious 15-seater high-roof commuter van built for balikbayan airport pickups, company outings, and Barkada road trips.',
+        passengers: 15,
+        luggage: '8–10 Suitcases / Balikbayan Boxes',
+        transmission: 'Manual (6-Speed)',
+        fuel: 'Turbo Diesel (11 km/L)',
+        engine: '2.8L D-4D Turbo Diesel',
+        ac: 'Full-Cabin Individual Vents',
+        selfDriveRate: 4500,
+        driverFee: 1200,
+        deposit: 8000,
+        selfDriveAllowed: true,
+        colorHex: '#475569',
+        features: ['15-Passenger Seating', 'Individual Overhead AC Vents', 'Wide Sliding Door Entry', 'Autosweep & Easytrip RFID', 'Generous Luggage Space']
+      },
+      {
+        id: 'vip-van',
+        name: 'Toyota Hiace Super Grandia VIP',
+        category: 'VIP Luxury Van',
+        badge: 'First-Class VIP',
+        tagline: 'Executive lounge van with quilted leather captain chairs, dual power sliding doors, and ultra-smooth coil-spring suspension.',
+        passengers: 10,
+        luggage: '7 Large Suitcases',
+        transmission: 'Automatic (6-Speed)',
+        fuel: 'Turbo Diesel (11 km/L)',
+        engine: '2.8L Turbo Diesel',
+        ac: 'Nanoe-X Tri-Zone Climate',
+        selfDriveRate: 6500,
+        driverFee: 1200,
+        deposit: 10000,
+        selfDriveAllowed: false,
+        colorHex: '#0f172a',
+        features: ['Quilted Ottoman Captain Chairs', 'Dual Power Sliding Doors', 'Rear Cabin Entertainment', 'Privacy Window Shades', 'Chauffeur-Driven Service']
+      }
+    ];
+
+
+    let state = {
+      activeSection: 'fleet',
+      selectedCategory: 'All',
+      catalogRateMode: 'self', // 'self' | 'driver'
+      compareIds: ['economy-sedan', 'suv-4x4', ''], // Up to 3 IDs
+      estimator: {
+        vehicleId: 'suv-4x4',
+        days: 3,
+        driverMode: 'self'
+      }
+    };
+
+
+    function getVehicleSVG(category, accentColor = '#f59e0b') {
+      if (category === 'Economy Sedan') {
+        return `
+          <svg viewBox="0 0 320 130" class="w-full max-w-[260px] h-auto drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="160" cy="112" rx="135" ry="9" fill="#cbd5e1" opacity="0.65"/>
+            <path d="M42 82 L66 52 C74 43 88 38 106 38 L192 38 C212 38 226 45 238 56 L278 64 C288 66 294 74 294 84 L294 94 C294 98 290 101 285 101 L36 101 C30 101 26 97 26 91 L26 87 C26 84 32 82 42 82 Z" fill="${accentColor}"/>
+            <path d="M78 55 L96 43 L188 43 L216 57 L78 57 Z" fill="#e2e8f0"/>
+            <rect x="142" y="42" width="5" height="16" fill="${accentColor}"/>
+            <path d="M276 68 L291 71 L289 78 L274 75 Z" fill="#fef08a"/>
+            <path d="M28 76 L38 76 L38 83 L28 83 Z" fill="#ef4444"/>
+            <circle cx="84" cy="100" r="20" fill="#1e293b"/>
+            <circle cx="84" cy="100" r="10" fill="#94a3b8"/>
+            <circle cx="84" cy="100" r="4" fill="#1e293b"/>
+            <circle cx="238" cy="100" r="20" fill="#1e293b"/>
+            <circle cx="238" cy="100" r="10" fill="#94a3b8"/>
+            <circle cx="238" cy="100" r="4" fill="#1e293b"/>
+          </svg>
+        `;
+      } else if (category === '4x4 SUV' || category === '7-Seater MPV') {
+        return `
+          <svg viewBox="0 0 320 135" class="w-full max-w-[260px] h-auto drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="160" cy="118" rx="138" ry="9" fill="#cbd5e1" opacity="0.65"/>
+            <path d="M32 86 L42 44 C45 35 54 30 66 30 L204 30 C218 30 230 37 242 52 L282 60 C292 62 297 70 297 82 L297 98 C297 103 293 106 287 106 L34 106 C28 106 24 102 24 96 L24 90 C24 87 28 86 32 86 Z" fill="${accentColor}"/>
+            <path d="M52 54 L60 36 L202 36 L224 54 L52 54 Z" fill="#e2e8f0"/>
+            <rect x="112" y="35" width="5" height="20" fill="${accentColor}"/>
+            <rect x="168" y="35" width="5" height="20" fill="${accentColor}"/>
+            <rect x="65" y="26" width="128" height="3" rx="1.5" fill="#64748b"/>
+            <path d="M280 65 L295 68 L293 76 L278 73 Z" fill="#fef08a"/>
+            <circle cx="82" cy="104" r="22" fill="#1e293b"/>
+            <circle cx="82" cy="104" r="11" fill="#cbd5e1"/>
+            <circle cx="82" cy="104" r="4" fill="#1e293b"/>
+            <circle cx="242" cy="104" r="22" fill="#1e293b"/>
+            <circle cx="242" cy="104" r="11" fill="#cbd5e1"/>
+            <circle cx="242" cy="104" r="4" fill="#1e293b"/>
+          </svg>
+        `;
+      } else {
+        // Commuter Van & VIP Luxury Van
+        return `
+          <svg viewBox="0 0 320 135" class="w-full max-w-[265px] h-auto drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="160" cy="118" rx="142" ry="9" fill="#cbd5e1" opacity="0.65"/>
+            <path d="M26 94 L32 34 C34 25 42 20 54 20 L238 20 C252 20 264 28 274 46 L292 66 C297 72 298 80 298 92 L298 100 C298 104 294 107 288 107 L32 107 C26 107 22 103 22 97 Z" fill="${accentColor}"/>
+            <rect x="44" y="28" width="186" height="26" rx="4" fill="#e2e8f0"/>
+            <path d="M236 28 L254 28 L272 54 L236 54 Z" fill="#e2e8f0"/>
+            <rect x="102" y="28" width="5" height="26" fill="${accentColor}"/>
+            <rect x="164" y="28" width="5" height="26" fill="${accentColor}"/>
+            <line x1="162" y1="58" x2="162" y2="102" stroke="#94a3b8" stroke-width="1.5"/>
+            <path d="M282 70 L296 73 L294 82 L280 79 Z" fill="#fef08a"/>
+            <circle cx="78" cy="105" r="21" fill="#1e293b"/>
+            <circle cx="78" cy="105" r="10" fill="#cbd5e1"/>
+            <circle cx="246" cy="105" r="21" fill="#1e293b"/>
+            <circle cx="246" cy="105" r="10" fill="#cbd5e1"/>
+          </svg>
+        `;
+      }
+    }
+
+ 
+    function switchSection(sectionKey) {
+      state.activeSection = sectionKey;
+
+      // Toggle sections
+      document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`section-${sectionKey}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update Desktop Nav styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === sectionKey;
+        if (isTarget) {
+          btn.classList.add('text-amber-400', 'bg-slate-800/70');
+          btn.classList.remove('text-slate-300');
+        } else {
+          btn.classList.remove('text-amber-400', 'bg-slate-800/70');
+          btn.classList.add('text-slate-300');
+        }
+      });
+
+      // Update Mobile Nav styling
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav-mobile') === sectionKey;
+        if (isTarget) {
+          btn.classList.add('bg-slate-800', 'text-amber-400', 'font-semibold');
+          btn.classList.remove('text-slate-300', 'font-medium');
+        } else {
+          btn.classList.remove('bg-slate-800', 'text-amber-400', 'font-semibold');
+          btn.classList.add('text-slate-300', 'font-medium');
+        }
+      });
+
+      if (sectionKey === 'compare') {
+        renderComparisonView();
+      } else if (sectionKey === 'estimator') {
+        recalculateEstimate();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success'
+        ? 'bg-emerald-900 border-emerald-700 text-white'
+        : type === 'warning'
+        ? 'bg-amber-900 border-amber-700 text-white'
+        : 'bg-slateNavy-900 border-slate-700 text-white';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 ${bgClass}`;
+      toast.innerHTML = `
+        <i data-lucide="${type === 'success' ? 'check-circle-2' : 'info'}" class="w-4 h-4 text-amber-400 shrink-0"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+  
+    function filterFleet(category) {
+      state.selectedCategory = category;
+
+      document.querySelectorAll('.cat-pill').forEach(pill => {
+        if (pill.getAttribute('data-cat') === category) {
+          pill.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-slateNavy-900 text-white shadow-sm transition';
+        } else {
+          pill.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition';
+        }
+      });
+
+      renderFleetGrid();
+    }
+
+    function setCatalogRateMode(mode) {
+      state.catalogRateMode = mode;
+      const selfBtn = document.getElementById('rate-mode-self');
+      const driverBtn = document.getElementById('rate-mode-driver');
+
+      if (mode === 'self') {
+        selfBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slateNavy-900 text-white transition';
+        driverBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition';
+      } else {
+        driverBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition';
+        selfBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition';
+      }
+
+      renderFleetGrid();
+    }
+
+    function renderFleetGrid() {
+      const grid = document.getElementById('fleet-grid');
+      const filtered = state.selectedCategory === 'All'
+        ? FLEET_DATA
+        : FLEET_DATA.filter(v => v.category === state.selectedCategory);
+
+      grid.innerHTML = filtered.map(vehicle => {
+        const isCompared = state.compareIds.includes(vehicle.id);
+        const displayRate = state.catalogRateMode === 'self'
+          ? vehicle.selfDriveRate
+          : (vehicle.selfDriveRate + vehicle.driverFee);
+        const rateSubtitle = state.catalogRateMode === 'self'
+          ? (vehicle.selfDriveAllowed ? 'Self-Drive / day' : 'Chauffeur Recommended')
+          : 'With Driver / day';
+
+        return `
+          <article class="vehicle-card-hover bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- Top Visual Header -->
+              <div class="relative bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200/70 p-5 flex flex-col items-center justify-center border-b border-slate-100">
+                <div class="w-full flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-slateNavy-900 text-white">
+                    ${vehicle.category}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-800">
+                    ${vehicle.badge}
+                  </span>
+                </div>
+                <div class="py-2 cursor-pointer" onclick="openVehicleModal('${vehicle.id}')">
+                  ${getVehicleSVG(vehicle.category, vehicle.colorHex)}
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display font-bold text-lg text-slateNavy-900 leading-snug cursor-pointer hover:text-amber-600 transition" onclick="openVehicleModal('${vehicle.id}')">
+                    ${vehicle.name}
+                  </h3>
+                </div>
+                <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">${vehicle.tagline}</p>
+
+                <!-- Key Specs Pills -->
+                <div class="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-slate-100 text-xs text-slate-700">
+                  <div class="flex items-center gap-1.5">
+                    <i data-lucide="users" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                    <span><strong>${vehicle.passengers}</strong> Seats</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                    <span class="truncate">${vehicle.luggage}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <i data-lucide="settings-2" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                    <span class="truncate">${vehicle.transmission}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <i data-lucide="fuel" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                    <span class="truncate">${vehicle.fuel.split(' ')[0]}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pricing & Action Buttons Footer -->
+            <div class="px-5 pb-5 pt-2">
+              <div class="flex items-baseline justify-between bg-slate-50 rounded-xl p-3 border border-slate-200/70 mb-3">
+                <div>
+                  <span class="font-display text-2xl font-extrabold text-slateNavy-900">${formatPHP(displayRate)}</span>
+                  <span class="text-xs text-slate-500 font-medium"> ${rateSubtitle}</span>
+                </div>
+                <button onclick="openVehicleModal('${vehicle.id}')" class="text-xs font-bold text-amber-600 hover:text-amber-700 flex items-center gap-1">
+                  <span>View Full Specs</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="toggleCompareVehicle('${vehicle.id}')" class="py-2.5 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 ${
+                  isCompared
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                    : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
+                }">
+                  <i data-lucide="${isCompared ? 'check' : 'plus'}" class="w-3.5 h-3.5"></i>
+                  <span>${isCompared ? 'In Compare' : 'Compare'}</span>
+                </button>
+                <button onclick="launchEstimatorFor('${vehicle.id}')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-slateNavy-900 hover:bg-slate-800 text-white transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="calculator" class="w-3.5 h-3.5 text-amber-400"></i>
+                  <span>Select for Quote</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateCompareBadges();
+      lucide.createIcons();
+    }
+
+    
+    function openVehicleModal(vehicleId) {
+      const v = FLEET_DATA.find(item => item.id === vehicleId);
+      if (!v) return;
+
+      document.getElementById('modal-category').textContent = `${v.category} • ${v.badge}`;
+      document.getElementById('modal-title').textContent = v.name;
+      document.getElementById('modal-tagline').textContent = v.tagline;
+      document.getElementById('modal-self-rate').textContent = formatPHP(v.selfDriveRate);
+      document.getElementById('modal-driver-rate').textContent = formatPHP(v.selfDriveRate + v.driverFee);
+      document.getElementById('modal-visual').innerHTML = getVehicleSVG(v.category, v.colorHex);
+
+      const noteEl = document.getElementById('modal-self-drive-note');
+      if (v.selfDriveAllowed) {
+        noteEl.innerHTML = `<strong>Self-Drive Eligible:</strong> Requires valid PH Driver's License / IDP & <strong>${formatPHP(v.deposit)}</strong> refundable security deposit (or ₱0 deposit with driver).`;
+      } else {
+        noteEl.innerHTML = `<strong>Chauffeur-Driven VIP Unit:</strong> Dispatched exclusively with our professional MetroDrive chauffeur (+${formatPHP(v.driverFee)}/day driver fee, ₱0 deposit).`;
+      }
+
+      document.getElementById('modal-specs-grid').innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="text-[11px] text-slate-400 block">Seating Capacity</span>
+          <span class="font-bold text-slateNavy-900">${v.passengers} Passengers</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="text-[11px] text-slate-400 block">Luggage Space</span>
+          <span class="font-bold text-slateNavy-900">${v.luggage}</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="text-[11px] text-slate-400 block">Transmission</span>
+          <span class="font-bold text-slateNavy-900">${v.transmission}</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="text-[11px] text-slate-400 block">Engine Powertrain</span>
+          <span class="font-bold text-slateNavy-900">${v.engine}</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="text-[11px] text-slate-400 block">Fuel & Efficiency</span>
+          <span class="font-bold text-slateNavy-900">${v.fuel}</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="text-[11px] text-slate-400 block">Air Conditioning</span>
+          <span class="font-bold text-slateNavy-900">${v.ac}</span>
+        </div>
+      `;
+
+      document.getElementById('modal-features').innerHTML = v.features.map(f => `
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium flex items-center gap-1.5">
+          <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> ${f}
+        </span>
+      `).join('');
+
+      const compareBtn = document.getElementById('modal-compare-btn');
+      const isCompared = state.compareIds.includes(v.id);
+      compareBtn.innerHTML = `<i data-lucide="${isCompared ? 'check' : 'plus'}" class="w-4 h-4"></i><span>${isCompared ? 'Selected in Compare' : 'Add to Compare'}</span>`;
+      compareBtn.onclick = () => {
+        toggleCompareVehicle(v.id);
+        openVehicleModal(v.id);
+      };
+
+      document.getElementById('modal-estimate-btn').onclick = () => {
+        closeVehicleModal();
+        launchEstimatorFor(v.id);
+      };
+
+      const modal = document.getElementById('vehicle-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeVehicleModal() {
+      const modal = document.getElementById('vehicle-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('vehicle-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'vehicle-modal') closeVehicleModal();
+    });
+
+  
+    function toggleCompareVehicle(vehicleId) {
+      const idx = state.compareIds.indexOf(vehicleId);
+      const vehicle = FLEET_DATA.find(v => v.id === vehicleId);
+
+      if (idx !== -1) {
+        state.compareIds[idx] = '';
+        showToast(`Removed ${vehicle.name} from comparison.`);
+      } else {
+        const emptySlot = state.compareIds.indexOf('');
+        if (emptySlot !== -1) {
+          state.compareIds[emptySlot] = vehicleId;
+          showToast(`Added ${vehicle.name} to comparison (${getActiveCompareList().length}/3).`, 'success');
+        } else {
+          // Replace third slot if all 3 are full
+          state.compareIds[2] = vehicleId;
+          showToast(`Replaced Slot 3 with ${vehicle.name}.`, 'warning');
+        }
+      }
+
+      renderFleetGrid();
+      if (state.activeSection === 'compare') renderComparisonView();
+    }
+
+    function clearComparison() {
+      state.compareIds = ['', '', ''];
+      renderFleetGrid();
+      if (state.activeSection === 'compare') renderComparisonView();
+      showToast('Comparison tray cleared.');
+    }
+
+    function getActiveCompareList() {
+      return state.compareIds
+        .map(id => FLEET_DATA.find(v => v.id === id))
+        .filter(Boolean);
+    }
+
+    function updateCompareBadges() {
+      const active = getActiveCompareList();
+      const count = active.length;
+      document.getElementById('nav-compare-badge').textContent = count;
+      document.getElementById('mobile-compare-badge').textContent = count;
+      document.getElementById('tray-count').textContent = count;
+
+      const trayBar = document.getElementById('compare-floating-bar');
+      if (count === 0) {
+        trayBar.classList.add('hidden');
+      } else {
+        trayBar.classList.remove('hidden');
+        document.getElementById('tray-names').textContent = active.map(v => v.name).join('  •  ');
+      }
+    }
+
+    function updateCompareSlot(slotIndex, vehicleId) {
+      state.compareIds[slotIndex] = vehicleId;
+      updateCompareBadges();
+      renderComparisonView();
+    }
+
+    function renderComparisonView() {
+      // Populate the 3 slot dropdowns
+      [0, 1, 2].forEach(slotIdx => {
+        const selectEl = document.getElementById(`compare-slot-${slotIdx}`);
+        const currentId = state.compareIds[slotIdx];
+        selectEl.innerHTML = `
+          <option value="">-- Select Vehicle --</option>
+          ${FLEET_DATA.map(v => `<option value="${v.id}" ${v.id === currentId ? 'selected' : ''}>${v.name} (${v.category})</option>`).join('')}
+        `;
+      });
+
+      const slots = state.compareIds.map(id => FLEET_DATA.find(v => v.id === id) || null);
+      const tbody = document.getElementById('compare-table-body');
+
+      const rows = [
+        {
+          label: 'Vehicle Overview',
+          render: v => v ? `
+            <div class="space-y-2">
+              <div class="bg-slate-50 rounded-xl p-3 flex items-center justify-center border border-slate-100">
+                ${getVehicleSVG(v.category, v.colorHex)}
+              </div>
+              <span class="inline-block px-2 py-0.5 rounded bg-slateNavy-900 text-white text-[10px] font-bold uppercase">${v.category}</span>
+              <h4 class="font-display font-bold text-base text-slateNavy-900">${v.name}</h4>
+            </div>
+          ` : `<div class="py-10 text-center text-slate-400 text-xs italic">Empty comparison slot</div>`
+        },
+        {
+          label: 'Self-Drive Rate',
+          render: v => v ? (v.selfDriveAllowed
+            ? `<span class="font-display text-xl font-extrabold text-slateNavy-900">${formatPHP(v.selfDriveRate)}</span> <span class="text-xs text-slate-500">/ day</span>`
+            : `<span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">Chauffeur Only</span>`
+          ) : '—'
+        },
+        {
+          label: 'With-Driver Rate',
+          render: v => v ? `<span class="font-display text-xl font-extrabold text-emerald-700">${formatPHP(v.selfDriveRate + v.driverFee)}</span> <span class="text-xs text-slate-500">/ day</span>` : '—'
+        },
+        {
+          label: 'Seating Capacity',
+          render: v => v ? `<span class="font-bold text-slateNavy-900">${v.passengers} Passengers</span>` : '—'
+        },
+        {
+          label: 'Luggage Capacity',
+          render: v => v ? `<span>${v.luggage}</span>` : '—'
+        },
+        {
+          label: 'Transmission',
+          render: v => v ? `<span>${v.transmission}</span>` : '—'
+        },
+        {
+          label: 'Fuel Type & Engine',
+          render: v => v ? `<div><span class="font-medium block">${v.fuel}</span><span class="text-xs text-slate-500">${v.engine}</span></div>` : '—'
+        },
+        {
+          label: 'Aircon & Features',
+          render: v => v ? `<div><span class="font-semibold text-xs block text-slateNavy-900 mb-1">${v.ac}</span><ul class="space-y-0.5 text-xs text-slate-600">${v.features.slice(0, 3).map(f => `<li>• ${f}</li>`).join('')}</ul></div>` : '—'
+        },
+        {
+          label: 'Security Deposit',
+          render: v => v ? (v.selfDriveAllowed
+            ? `<span>${formatPHP(v.deposit)} (Self-Drive) / <strong class="text-emerald-700">₱0</strong> w/ Driver</span>`
+            : `<strong class="text-emerald-700">₱0 (Chauffeur Included)</strong>`
+          ) : '—'
+        },
+        {
+          label: 'Action',
+          render: v => v ? `
+            <button onclick="launchEstimatorFor('${v.id}')" class="w-full py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slateNavy-950 font-bold text-xs shadow-sm transition">
+              Select for Quote
+            </button>
+          ` : ''
+        }
+      ];
+
+      tbody.innerHTML = rows.map(row => `
+        <tr class="hover:bg-slate-50/60">
+          <th class="w-44 p-4 bg-slate-50 font-bold text-xs uppercase tracking-wider text-slate-500 align-top border-r border-slate-200">
+            ${row.label}
+          </th>
+          ${slots.map(v => `<td class="p-4 align-top w-1/3 border-r last:border-r-0 border-slate-100">${row.render(v)}</td>`).join('')}
+        </tr>
+      `).join('');
+    }
+
+
+    function populateVehicleDropdowns() {
+      const estSelect = document.getElementById('est-vehicle');
+      const contactSelect = document.getElementById('contact-vehicle');
+
+      const optionsHtml = FLEET_DATA.map(v =>
+        `<option value="${v.id}">${v.name} (${v.category} • ${v.passengers} Seats) — ${formatPHP(v.selfDriveRate)}/day</option>`
+      ).join('');
+
+      estSelect.innerHTML = optionsHtml;
+      contactSelect.innerHTML = optionsHtml;
+      estSelect.value = state.estimator.vehicleId;
+    }
+
+    function launchEstimatorFor(vehicleId) {
+      state.estimator.vehicleId = vehicleId;
+      document.getElementById('est-vehicle').value = vehicleId;
+
+      const v = FLEET_DATA.find(item => item.id === vehicleId);
+      if (v && !v.selfDriveAllowed) {
+        document.querySelector('input[name="driverOption"][value="driver"]').checked = true;
+      }
+
+      switchSection('estimator');
+    }
+
+    function syncDaysInput(val) {
+      let days = parseInt(val, 10);
+      if (isNaN(days) || days < 1) days = 1;
+      if (days > 60) days = 60;
+
+      state.estimator.days = days;
+      document.getElementById('est-days').value = days;
+      document.getElementById('est-days-range').value = Math.min(days, 30);
+      document.getElementById('est-days-label').textContent = days;
+
+      recalculateEstimate();
+    }
+
+    function recalculateEstimate() {
+      const vehicleId = document.getElementById('est-vehicle').value;
+      const v = FLEET_DATA.find(item => item.id === vehicleId) || FLEET_DATA[0];
+      const days = Math.max(1, parseInt(document.getElementById('est-days').value, 10) || 1);
+
+      let driverMode = document.querySelector('input[name="driverOption"]:checked').value;
+      const selfRadio = document.querySelector('input[name="driverOption"][value="self"]');
+      const driverRadio = document.querySelector('input[name="driverOption"][value="driver"]');
+
+      // Enforce chauffeur mode if vehicle does not permit self-drive
+      if (!v.selfDriveAllowed && driverMode === 'self') {
+        driverRadio.checked = true;
+        driverMode = 'driver';
+        showToast(`${v.name} is a VIP Chauffeur-driven unit. Switched to With Professional Chauffeur.`, 'warning');
+      }
+      selfRadio.disabled = !v.selfDriveAllowed;
+
+      // Highlight selected driver card
+      const selfCard = document.getElementById('driver-card-self');
+      const chauffeurCard = document.getElementById('driver-card-chauffeur');
+      if (driverMode === 'self') {
+        selfCard.className = 'cursor-pointer rounded-xl border-2 border-amber-500 bg-amber-50/50 p-4 transition flex flex-col justify-between';
+        chauffeurCard.className = 'cursor-pointer rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 p-4 transition flex flex-col justify-between';
+      } else {
+        chauffeurCard.className = 'cursor-pointer rounded-xl border-2 border-emerald-500 bg-emerald-50/50 p-4 transition flex flex-col justify-between';
+        selfCard.className = `cursor-pointer rounded-xl border-2 border-slate-200 bg-white p-4 transition flex flex-col justify-between ${!v.selfDriveAllowed ? 'opacity-50' : 'hover:border-slate-300'}`;
+      }
+
+      // Preview strip under vehicle select
+      document.getElementById('est-vehicle-preview').innerHTML = `
+        <span><strong>${v.passengers}</strong> Passengers • <strong>${v.luggage}</strong> • ${v.transmission}</span>
+        <span class="font-bold text-slateNavy-900">${formatPHP(v.selfDriveRate)}/day base</span>
+      `;
+
+      // Base calculation + multi-day discount
+      const baseSubtotal = v.selfDriveRate * days;
+      let discountRate = 0;
+      if (days >= 14) discountRate = 0.15;
+      else if (days >= 7) discountRate = 0.10;
+
+      const discountAmount = baseSubtotal * discountRate;
+      const driverTotal = driverMode === 'driver' ? (v.driverFee * days) : 0;
+
+      // Pickup Location surcharge
+      const pickupVal = document.getElementById('est-pickup').value;
+      let pickupFee = 0;
+      let pickupLabel = 'Metro Manila / Makati Pickup';
+      if (pickupVal === 'naia') {
+        pickupFee = 500;
+        pickupLabel = 'NAIA Airport Delivery Fee';
+      } else if (pickupVal === 'provincial') {
+        pickupFee = 1000;
+        pickupLabel = 'Provincial / Out-of-Town Surcharge';
+      }
+
+      // Add-ons
+      const hasWaiver = document.getElementById('addon-waiver').checked;
+      const hasExtraDriver = document.getElementById('addon-extradriver').checked;
+      const hasChildseat = document.getElementById('addon-childseat').checked;
+      const hasWifi = document.getElementById('addon-wifi').checked;
+
+      let addonsTotal = 0;
+      if (hasWaiver) addonsTotal += 450 * days;
+      if (hasExtraDriver) addonsTotal += 300 * days;
+      if (hasChildseat) addonsTotal += 250 * days;
+      if (hasWifi) addonsTotal += 200 * days;
+
+      const grandTotal = baseSubtotal - discountAmount + driverTotal + pickupFee + addonsTotal;
+
+      // Update UI
+      document.getElementById('quote-vehicle-name').textContent = v.name;
+      const modeBadge = document.getElementById('quote-mode-badge');
+      modeBadge.textContent = driverMode === 'driver' ? 'With Chauffeur' : 'Self-Drive';
+      modeBadge.className = driverMode === 'driver'
+        ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+        : 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+
+      document.getElementById('quote-base-label').textContent = `Base Rate (${formatPHP(v.selfDriveRate)} × ${days} ${days === 1 ? 'day' : 'days'})`;
+      document.getElementById('quote-base-amount').textContent = formatPHP(baseSubtotal, true);
+
+      const discountRow = document.getElementById('quote-discount-row');
+      if (discountRate > 0) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        document.getElementById('quote-discount-label').textContent = `Multi-Day Discount (${Math.round(discountRate * 100)}% Off)`;
+        document.getElementById('quote-discount-amount').textContent = `-${formatPHP(discountAmount, true)}`;
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+      }
+
+      document.getElementById('quote-driver-label').textContent = driverMode === 'driver'
+        ? `Professional Chauffeur (${formatPHP(v.driverFee)} × ${days}d)`
+        : 'Chauffeur Fee';
+      document.getElementById('quote-driver-amount').textContent = formatPHP(driverTotal, true);
+
+      document.getElementById('quote-pickup-label').textContent = pickupLabel;
+      document.getElementById('quote-pickup-amount').textContent = formatPHP(pickupFee, true);
+
+      document.getElementById('quote-addons-amount').textContent = formatPHP(addonsTotal, true);
+      document.getElementById('quote-total-amount').textContent = formatPHP(grandTotal, true);
+
+      const depositText = document.getElementById('quote-deposit-text');
+      if (driverMode === 'driver') {
+        depositText.innerHTML = `<strong>₱0.00 Security Deposit Required</strong> because your trip includes a professional MetroDrive chauffeur.`;
+      } else {
+        depositText.innerHTML = `<strong>Refundable Security Deposit: ${formatPHP(v.deposit, true)}</strong> collected upon release and returned immediately upon inspection.`;
+      }
+
+      // Store latest quote summary string
+      const addonsList = [
+        hasWaiver ? 'Zero-Participation Waiver' : '',
+        hasExtraDriver ? 'Extra Driver' : '',
+        hasChildseat ? 'Child Car Seat' : '',
+        hasWifi ? '5G Pocket WiFi' : ''
+      ].filter(Boolean);
+
+      state.latestQuoteSummary =
+        `Vehicle: ${v.name}\n` +
+        `Duration: ${days} ${days === 1 ? 'Day' : 'Days'}\n` +
+        `Drive Option: ${driverMode === 'driver' ? 'With Professional Chauffeur' : 'Self-Drive'}\n` +
+        `Pickup/Area: ${pickupLabel}\n` +
+        `Add-ons: ${addonsList.length ? addonsList.join(', ') : 'None'}\n` +
+        `Estimated Total: ${formatPHP(grandTotal, true)}`;
+    }
+
+    function copyQuoteSummary() {
+      recalculateEstimate();
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = `MetroDrive PH Rental Estimate:\n${state.latestQuoteSummary}`;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Estimate copied to clipboard!', 'success');
+      } catch (err) {
+        showToast('Unable to copy automatically.', 'warning');
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    function sendQuoteToContact() {
+      recalculateEstimate();
+      const vehicleId = document.getElementById('est-vehicle').value;
+      const driverMode = document.querySelector('input[name="driverOption"]:checked').value;
+
+      document.getElementById('contact-vehicle').value = vehicleId;
+      document.getElementById('contact-driver-mode').value = driverMode === 'driver'
+        ? 'With Professional Chauffeur'
+        : 'Self-Drive';
+      document.getElementById('contact-message').value =
+        `Hello MetroDrive PH, I would like to check availability and reserve this unit:\n\n${state.latestQuoteSummary}`;
+
+      // Update WhatsApp & SMS direct links with pre-filled quote
+      const encodedMsg = encodeURIComponent(`Hello MetroDrive PH! I'd like to inquire about this estimate:\n${state.latestQuoteSummary}`);
+      document.getElementById('whatsapp-direct-link').href = `https://wa.me/639175550192?text=${encodedMsg}`;
+      document.getElementById('sms-direct-link').href = `sms:+639175550192?body=${encodedMsg}`;
+
+      switchSection('contact');
+      showToast('Quote details pre-filled in the booking form!', 'success');
+    }
+
+ 
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const refCode = 'MTR-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('booking-ref-code').textContent = refCode;
+
+      document.getElementById('contact-form').classList.add('hidden');
+      document.getElementById('contact-success-box').classList.remove('hidden');
+      showToast(`Inquiry #${refCode} sent to Makati dispatch!`, 'success');
+      lucide.createIcons();
+    }
+
+    function resetContactForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-form').classList.remove('hidden');
+      document.getElementById('contact-success-box').classList.add('hidden');
+    }
+
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set default tomorrow pickup date in contact form
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('contact-pickup-date').value = tomorrow.toISOString().split('T')[0];
+
+      populateVehicleDropdowns();
+      renderFleetGrid();
+      recalculateEstimate();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
